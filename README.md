@@ -28,9 +28,17 @@ Todo el contenido técnico, ecuaciones y parámetros de este repositorio se clas
 * `src/quantum_core/`: Hamiltoniano $\hat{H}(\boldsymbol{\theta})$ y simulador variacional (ideal vs. ruido + ZNE vs. hardware `[NO_CONFIRMADO]`).
 * `src/chem_bio_meta/`: modelos acoplados de susceptibilidad compleja, métrica de Gordon, disipación térmica, reacción-difusión y transducción $S_{\text{log}}$.
 * `src/algorithms/`: optimizador híbrido con regularización logarítmica.
-* `src/bots/`: auditor pre-commit (`repo_auditor.py`) y pipeline de literatura abierta (`open_science_fetcher.py`).
+* `src/bots/`: auditor pre-commit (`repo_auditor.py`), pipeline de literatura abierta (`open_science_fetcher.py`) y verificador de hojas de datos (`check_datasheet.py`).
 * `data/`: tabla canónica de variables simbólicas, unidades SI y estado de confirmación.
 * `tests/`: verificación automatizada de coherencia dimensional, ZNE, ingesta offline y auditoría pre-commit.
+
+## Verificador de Hojas de Datos (`check_datasheet`)
+
+Para validar especificaciones de espejos, espaciadores térmicos y actuadores piezoeléctricos de la cavidad Fabry-Pérot sin editar código:
+
+```bash
+python3 -m src.bots.check_datasheet --material ULE/Zerodur --mirror-r 99.85 --driver-noise-uv 5 --piezo-step-pm 10 --compare-mounts
+```
 
 ## Validación Rápida Pre-Commit
 
