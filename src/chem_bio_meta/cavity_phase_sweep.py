@@ -250,3 +250,64 @@ def bls_and_cavity_coupled_noise_budget(
         "combined_snr_db": combined_snr_db,
         "fwhm_pm": cav["fwhm_pm"],
     }
+
+
+MOUNT_MATERIALS_ALPHA_K_INV: dict[str, float] = {
+    "ULE/Zerodur": 3.0e-8,   # [MODELO] Vidrio de expansión ultra-baja [K^-1]
+    "Invar-36": 1.2e-6,      # [MODELO] Aleación Ni-Fe de baja expansión [K^-1]
+    "YIG/GGG": 9.0e-6,       # [MODELO] Sustrato/película granate [K^-1]
+    "Aluminio": 2.3e-5,      # [MODELO] Montura metálica estándar [K^-1]
+}
+
+
+def minimum_mirror_reflectivity(
+    finesse: float = 1000.0,
+    roundtrip_loss: float = 0.0,
+) -> float:
+    """
+    [HECHO]/[MODELO] Calcula la reflectividad mínima R por espejo para alcanzar
+    una finura F = pi * sqrt(R_eff) / (1 - R_eff), con R_eff = R * (1 - roundtrip_loss).
+    """
+    if finesse <= 0.0 or not (0.0 <= roundtrip_loss < 1.0):
+        raise ValueError("finesse debe ser > 0 y roundtrip_loss en [0, 1).")
+    ratio = np.pi / float(finesse)
+    r_eff = 1.0 + 0.5 * (ratio ** 2) - ratio * np.sqrt(1.0 + 0.25 * (ratio ** 2))
+    r_mirror = r_eff / (1.0 - float(roundtrip_loss))
+    if r_mirror > 1.0:
+        raise ValueError("Las pérdidas por vuelta impiden alcanzar la finura solicitada.")
+    return float(r_mirror)
+
+
+def compare_mount_materials(
+    materials: dict[str, float] | None = None,
+    finesse_targets: tuple[tuple[float, float], ...] = ((1000.0, 100e-15), (10000.0, 10e-15)),
+    spacer_length_m: float = 10e-3,
+    piezo_gain_m_v: float = 10e-9,
+    lambda_probe_m: float = LAMBDA_PROBE_M,
+) -> list[dict[str, float | str]]:
+    """
+    [MODELO] Evalúa requisitos de estabilidad térmica y piezoeléctrica para distintos
+    materiales de montura (p. ej. ULE/Zerodur vs. Invar-36) y pares (F, jitter_rms).
+    """
+    mats = materials if materials is not None else MOUNT_MATERIALS_ALPHA_K_INV
+    rows: list[dict[str, float | str]] = []
+    for mat_name, alpha in mats.items():
+        for finesse, jitter_m in finesse_targets:
+            req = lab_stability_requirements(
+                target_jitter_m=jitter_m,
+                spacer_length_m=spacer_length_m,
+                alpha_th_k_inv=alpha,
+                piezo_gain_m_v=piezo_gain_m_v,
+                finesse=finesse,
+                lambda_probe_m=lambda_probe_m,
+            )
+            rows.append(
+                {
+                    "material": mat_name,
+                    "alpha_th_k_inv": float(alpha),
+                    "finesse": float(finesse),
+                    "r_mirror_min_ideal": minimum_mirror_reflectivity(finesse, roundtrip_loss=0.0),
+                    **req,
+                }
+            )
+    return rows

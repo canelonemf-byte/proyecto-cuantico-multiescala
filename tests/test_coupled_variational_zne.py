@@ -13,6 +13,7 @@ from src.chem_bio_meta.coupled_models import (
 )
 from src.quantum_core.variational_zne_simulator import (
     VariationalCircuitConfig,
+    compare_zne_shot_budgets,
     query_real_hardware_backend,
     simulate_hea_ideal_expectation_z0,
     simulate_noisy_and_zne_expectation_z0,
@@ -61,3 +62,13 @@ def test_variational_ideal_vs_noisy_zne_and_unconfirmed_hardware() -> None:
 
     hw = query_real_hardware_backend()
     assert hw["status"] == "BLOCKED_UNCONFIRMED_HARDWARE"
+
+
+def test_compare_zne_shot_budgets_improves_recovery() -> None:
+    theta = np.array([0.4, 0.2, 0.3, 0.1, 0.5, 0.25, 0.15, 0.35])  # [SIMULACION_ILUSTRATIVA]
+    rows = compare_zne_shot_budgets(theta, shot_budgets=(2048, 10000))
+    assert len(rows) == 2
+    assert rows[0]["n_shots"] == 2048
+    assert rows[1]["n_shots"] == 10000
+    assert rows[1]["err_zne"] < rows[0]["err_zne"]
+    assert rows[1]["recovery_pct"] > rows[0]["recovery_pct"]

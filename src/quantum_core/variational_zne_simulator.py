@@ -142,3 +142,43 @@ def query_real_hardware_backend() -> dict:
         "status": "BLOCKED_UNCONFIRMED_HARDWARE",
         "backend_cuantico_objetivo": "[NO_CONFIRMADO: backend_cuantico_objetivo]",
     }
+
+
+def compare_zne_shot_budgets(
+    theta: np.ndarray,
+    shot_budgets: tuple[int, ...] = (2048, 10000),
+    base_cfg: VariationalCircuitConfig = VariationalCircuitConfig(),
+) -> list[dict]:
+    """
+    [MODELO] Compara el error residual y el porcentaje de recuperación ZNE
+    para distintos presupuestos de disparos (N_shots), p. ej. 2048 vs. 10000.
+    """
+    results: list[dict] = []
+    for shots in shot_budgets:
+        if shots <= 0:
+            raise ValueError("n_shots debe ser > 0.")
+        cfg = VariationalCircuitConfig(
+            n_qubits=base_cfg.n_qubits,
+            depth=base_cfg.depth,
+            n_shots=int(shots),
+            depolarizing_rate=base_cfg.depolarizing_rate,
+            readout_error=base_cfg.readout_error,
+            zne_scales=base_cfg.zne_scales,
+            seed=base_cfg.seed,
+        )
+        res = simulate_noisy_and_zne_expectation_z0(theta, cfg)
+        err_noisy = abs(res["noisy_z0_at_s1"] - res["ideal_z0"])
+        err_zne = abs(res["zne_mitigated_z0"] - res["ideal_z0"])
+        recovery_pct = (1.0 - err_zne / err_noisy) * 100.0 if err_noisy > 0.0 else 100.0
+        results.append(
+            {
+                "n_shots": int(shots),
+                "ideal_z0": res["ideal_z0"],
+                "noisy_z0_at_s1": res["noisy_z0_at_s1"],
+                "zne_mitigated_z0": res["zne_mitigated_z0"],
+                "err_noisy": float(err_noisy),
+                "err_zne": float(err_zne),
+                "recovery_pct": float(recovery_pct),
+            }
+        )
+    return results

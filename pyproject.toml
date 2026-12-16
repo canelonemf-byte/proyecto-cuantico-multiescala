@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proyecto-cuantico-multiescala"
-version = "0.3.0"
+version = "0.4.0"
 description = "Arquitectura híbrida de simulación multiescala para metamateriales de Bi:YIG, métrica de Gordon, acoplamientos químico-biológicos, circuitos variacionales con ZNE y trazabilidad de ciencia abierta."
 readme = "README.md"
 license = { text = "CC-BY-4.0" }

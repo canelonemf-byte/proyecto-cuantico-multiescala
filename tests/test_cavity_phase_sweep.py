@@ -89,3 +89,20 @@ def test_bls_and_cavity_coupled_noise_budget_materials() -> None:
     assert ule["delta_l_th_m"] < invar["delta_l_th_m"]
     assert np.all(ule["combined_snr_db"] > invar["combined_snr_db"])
     assert np.all(ule["combined_snr_db"] <= ule["bls_base_snr_db"] + 1e-9)
+
+
+def test_mount_materials_comparison_and_mirror_reflectivity() -> None:
+    from src.chem_bio_meta.cavity_phase_sweep import (
+        compare_mount_materials,
+        minimum_mirror_reflectivity,
+    )
+
+    r_1000 = minimum_mirror_reflectivity(1000.0, roundtrip_loss=0.0)
+    r_10000 = minimum_mirror_reflectivity(10000.0, roundtrip_loss=0.0)
+    assert 0.996 < r_1000 < 0.998
+    assert r_10000 > 0.9996
+
+    rows = compare_mount_materials()
+    ule_1000 = next(r for r in rows if r["material"] == "ULE/Zerodur" and r["finesse"] == 1000.0)
+    invar_1000 = next(r for r in rows if r["material"] == "Invar-36" and r["finesse"] == 1000.0)
+    assert np.isclose(ule_1000["delta_t_max_k"] / invar_1000["delta_t_max_k"], 40.0)
