@@ -90,3 +90,16 @@ def test_ic_zne_with_twirling_reduces_error_vs_raw() -> None:
 
     bench = compare_szne_vs_ic_zne(theta, cfg, n_twirls=16, coherent_drift_rad=0.08, n_trials=10)
     assert bench["rmse_ic_zne"] < bench["rmse_raw"]
+
+
+def test_hybrid_optimizer_coupled_with_ic_zne() -> None:
+    from src.algorithms.hybrid_optimizer import compare_optimizer_mitigation_modes
+    from src.quantum_core.variational_zne_simulator import VariationalCircuitConfig
+
+    theta_init = np.array([0.8, 0.2, 0.7, 0.1, 0.6, 0.25, 0.5, 0.35])  # [SIMULACION_ILUSTRATIVA]
+    cfg = VariationalCircuitConfig(n_qubits=2, depth=2, n_shots=10000, depolarizing_rate=0.02, seed=42)
+    comp = compare_optimizer_mitigation_modes(theta_init, cfg=cfg, target_z0=0.75, max_iter=8)
+
+    assert comp["ic_zne"]["backend"] == "CLASSICAL_SIMULATION_ONLY"
+    assert comp["ic_zne"]["final_loss"] < comp["ic_zne"]["history"][0]
+    assert comp["ic_zne"]["ideal_target_error"] <= comp["raw"]["ideal_target_error"] + 0.05
