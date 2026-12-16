@@ -106,3 +106,20 @@ def test_mount_materials_comparison_and_mirror_reflectivity() -> None:
     ule_1000 = next(r for r in rows if r["material"] == "ULE/Zerodur" and r["finesse"] == 1000.0)
     invar_1000 = next(r for r in rows if r["material"] == "Invar-36" and r["finesse"] == 1000.0)
     assert np.isclose(ule_1000["delta_t_max_k"] / invar_1000["delta_t_max_k"], 40.0)
+
+
+def test_biyig_thickness_loss_tradeoff_optimal_regime() -> None:
+    from src.chem_bio_meta.cavity_phase_sweep import biyig_thickness_loss_tradeoff
+
+    thicknesses = np.linspace(20e-9, 5.1e-6, 100)  # [SIMULACION_ILUSTRATIVA]
+    res = biyig_thickness_loss_tradeoff(
+        thicknesses,
+        alpha_opt_m_inv=500.0,
+        mirror_reflectivity=0.9985,
+        fixed_roundtrip_loss=0.0005,
+    )
+    assert res["alpha_opt_status"] == "[NO_CONFIRMADO: alpha_opt_biyig_532nm]"
+    assert res["effective_finesse"][0] > res["effective_finesse"][-1]
+    assert res["film_roundtrip_loss"][-1] > res["film_roundtrip_loss"][0]
+    assert res["optimal_thickness_f1000_m"] is not None
+    assert 20e-9 <= float(res["optimal_thickness_f1000_m"]) <= 5.1e-6

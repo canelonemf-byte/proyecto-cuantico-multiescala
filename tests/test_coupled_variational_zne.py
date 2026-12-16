@@ -72,3 +72,21 @@ def test_compare_zne_shot_budgets_improves_recovery() -> None:
     assert rows[1]["n_shots"] == 10000
     assert rows[1]["err_zne"] < rows[0]["err_zne"]
     assert rows[1]["recovery_pct"] > rows[0]["recovery_pct"]
+
+
+def test_ic_zne_with_twirling_reduces_error_vs_raw() -> None:
+    from src.quantum_core.variational_zne_simulator import (
+        compare_szne_vs_ic_zne,
+        simulate_ic_zne_expectation_z0,
+    )
+
+    theta = np.array([0.4, 0.2, 0.3, 0.1, 0.5, 0.25, 0.15, 0.35])  # [SIMULACION_ILUSTRATIVA]
+    cfg = VariationalCircuitConfig(n_qubits=2, depth=2, n_shots=10000, depolarizing_rate=0.02, seed=42)
+    res = simulate_ic_zne_expectation_z0(theta, cfg, n_twirls=16, coherent_drift_rad=0.08, use_twirling=True)
+    assert res["regime"] == "SIMULATION_IC_ZNE"
+    assert res["hardware_backend"] == "[NO_CONFIRMADO: backend_cuantico_objetivo]"
+    assert res["err_ic_zne"] < res["err_raw"]
+    assert res["mean_epsilons_by_scale"][0] < res["mean_epsilons_by_scale"][-1]
+
+    bench = compare_szne_vs_ic_zne(theta, cfg, n_twirls=16, coherent_drift_rad=0.08, n_trials=10)
+    assert bench["rmse_ic_zne"] < bench["rmse_raw"]

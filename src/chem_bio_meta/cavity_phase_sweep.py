@@ -311,3 +311,57 @@ def compare_mount_materials(
                 }
             )
     return rows
+
+
+def biyig_thickness_loss_tradeoff(
+    thickness_m: np.ndarray | float,
+    alpha_opt_m_inv: float = 500.0,       # [NO_CONFIRMADO: alpha_opt_biyig_532nm]
+    mirror_reflectivity: float = 0.9985,  # [MODELO] Reflectividad nominal de espejos
+    fixed_roundtrip_loss: float = 0.0005, # [MODELO] Perdidas por dispersion/interfaz (0.05%)
+    delta_mu_ratio: float = 1e-8,         # [NO_CONFIRMADO: \Delta\mu]
+    eps_rel: float = 15.0,                # [NO_CONFIRMADO: \varepsilon_r]
+    lambda_probe_m: float = LAMBDA_PROBE_M,
+) -> dict[str, np.ndarray | float | None]:
+    """
+    [MODELO] Modela el compromiso entre espesor de pelicula de Bi:YIG/YIG (p. ej. 20 nm a 5.1 um)
+    y perdidas opticas por absorcion a 532 nm dentro de la cavidad Fabry-Perot:
+    - Perdida por absorcion en ida y vuelta: L_film = 1 - exp(-2 * alpha_opt * d_film).
+    - Reflectividad efectiva por vuelta: R_eff = R * (1 - L_0) * exp(-2 * alpha_opt * d_film).
+    - Finura efectiva: F_eff = pi * sqrt(R_eff) / (1 - R_eff).
+    - Senal de fase acumulada: Delta_phi ~ (2 * F_eff / pi) * (2 * pi * d_film / lambda_0) * Delta_n_eff.
+    """
+    d_arr = np.atleast_1d(np.asarray(thickness_m, dtype=float))
+    if np.any(d_arr <= 0.0) or alpha_opt_m_inv < 0.0 or not (0.0 < mirror_reflectivity < 1.0):
+        raise ValueError("Espesor, absorcion y reflectividad deben ser validos en SI.")
+    if not (0.0 <= fixed_roundtrip_loss < 1.0):
+        raise ValueError("fixed_roundtrip_loss debe estar en [0, 1).")
+
+    film_loss_rt = 1.0 - np.exp(-2.0 * alpha_opt_m_inv * d_arr)
+    r_eff = mirror_reflectivity * (1.0 - fixed_roundtrip_loss) * np.exp(-2.0 * alpha_opt_m_inv * d_arr)
+    f_eff = np.pi * np.sqrt(r_eff) / np.maximum(1.0 - r_eff, 1e-12)
+
+    delta_n_eff = 0.5 * np.sqrt(eps_rel) * delta_mu_ratio
+    phase_shift_rad = (2.0 * f_eff / np.pi) * (2.0 * np.pi * d_arr / lambda_probe_m) * delta_n_eff
+
+    best_idx = int(np.argmax(phase_shift_rad))
+    meets_f1000 = f_eff >= 1000.0
+    if np.any(meets_f1000):
+        valid_indices = np.where(meets_f1000)[0]
+        best_f1000_idx = int(valid_indices[int(np.argmax(phase_shift_rad[valid_indices]))])
+        optimal_d_f1000_m: float | None = float(d_arr[best_f1000_idx])
+        optimal_phase_f1000_rad: float | None = float(phase_shift_rad[best_f1000_idx])
+    else:
+        optimal_d_f1000_m = None
+        optimal_phase_f1000_rad = None
+
+    return {
+        "thickness_m": d_arr,
+        "film_roundtrip_loss": film_loss_rt,
+        "effective_finesse": f_eff,
+        "phase_shift_rad": phase_shift_rad,
+        "optimal_thickness_unconstrained_m": float(d_arr[best_idx]),
+        "max_phase_unconstrained_rad": float(phase_shift_rad[best_idx]),
+        "optimal_thickness_f1000_m": optimal_d_f1000_m,
+        "max_phase_f1000_rad": optimal_phase_f1000_rad,
+        "alpha_opt_status": "[NO_CONFIRMADO: alpha_opt_biyig_532nm]",
+    }
