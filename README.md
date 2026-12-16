@@ -20,7 +20,7 @@ Todo el contenido técnico, ecuaciones y parámetros de este repositorio se clas
 * **`QMETA-02`** (`SUB-Q-CIRC`, `SUB-META-WAVE`): Hamiltonianos parametrizados $\hat{H}(\boldsymbol{\theta})$, circuito variacional con mitigación **ZNE / IC-ZNE** (*Pauli twirling*) y respuesta electromagnética compleja $\varepsilon(\omega), \mu(\omega)$.
 * **`CHEMBIO-03`** (`SUB-CHEM-KIN`, `SUB-BIO-SENS`): acoplamiento BLS–microondas, cavidad Fabry-Pérot sobre **Bi:YIG**, métrica analógica de Gordon/Lense–Thirring, disipación térmica y transducción $S_{\text{log}}$.
 * **`ALGMATH-04`** (`SUB-ALG-OPT`, `SUB-MATH-ANAL`): optimización híbrida cuántico-clásica acoplada a **IC-ZNE**, regularización logarítmica y estabilidad espectral.
-* **`BOT-GITHUB-05`** (`SUB-BOT-REPO`, `SUB-BOT-DOC`): higiene de archivos, ingesta de fuentes abiertas (`OpenAlex CC0`, `arXiv API`), verificador `check_datasheet` y validación pre-commit.
+* **`BOT-GITHUB-05`** (`SUB-BOT-REPO`, `SUB-BOT-DOC`): higiene de archivos, ingesta de fuentes abiertas (`OpenAlex CC0`, `arXiv API`), verificador `check_datasheet`, calibrador `calibrate_biyig`, benchmarks unificados y validación pre-commit.
 
 ## Estructura del Repositorio
 
@@ -34,16 +34,21 @@ Todo el contenido técnico, ecuaciones y parámetros de este repositorio se clas
   * `gordon_kerr_analog.py`: métrica analógica de Gordon en rotación lenta (Lense–Thirring) acoplada a Bi:YIG (`[HECHO]/[MODELO]`).
   * `ecsu_ks_fourier_probe.py`: sonda numérica en espacio de frecuencias $(\omega, \mathbf{k})$ protegida por guardia estricta (`[HIPÓTESIS] / [NO_CONFIRMADO]`).
 * `src/algorithms/`: optimizador híbrido con regularización logarítmica acoplado a **IC-ZNE** (`hybrid_optimizer.py`).
-* `src/bots/`: auditor pre-commit (`repo_auditor.py`), pipeline de literatura abierta (`open_science_fetcher.py`) y verificador de hojas de datos (`check_datasheet.py`).
+* `src/bots/`: auditor pre-commit (`repo_auditor.py`), pipeline de literatura abierta (`open_science_fetcher.py`), verificador de hojas de datos (`check_datasheet.py`), calibrador óptico de Bi:YIG (`calibrate_biyig.py`) y batería de benchmarks (`run_all_benchmarks.py`).
 * `data/`: tabla canónica de variables simbólicas, unidades SI y estado de confirmación.
-* `tests/`: verificación automatizada de coherencia dimensional, ZNE/IC-ZNE, gravedad analógica, verificación de hojas de datos y auditoría pre-commit.
+* `tests/`: verificación automatizada de coherencia dimensional, ZNE/IC-ZNE, gravedad analógica, verificación de hojas de datos, calibración Bi:YIG y auditoría pre-commit.
 
-## Verificador de Hojas de Datos (`check_datasheet`)
-
-Para validar especificaciones reales de espejos, espaciadores térmicos y actuadores piezoeléctricos de la cavidad Fabry-Pérot sin editar código:
+## Herramientas CLI Principales
 
 ```bash
+# 1. Verificador de hojas de datos de la cavidad Fabry-Pérot
 python3 -m src.bots.check_datasheet --material ULE/Zerodur --mirror-r 99.85 --driver-noise-uv 5 --piezo-step-pm 10 --compare-mounts
+
+# 2. Calibrador óptico de muestra Bi:YIG (por transmitancia medida o alpha_opt)
+python3 -m src.bots.calibrate_biyig --transmittance 0.999 --thickness-nm 20 --compare-wavelengths
+
+# 3. Informe unificado de todos los benchmarks del proyecto
+python3 -m src.bots.run_all_benchmarks
 ```
 
 ## Validación Rápida Pre-Commit
