@@ -1,0 +1,27 @@
+{
+  "archivos_requeridos": [
+    ".gitignore",
+    ".env.example",
+    "LICENSE",
+    "CITATION.cff",
+    "README.md",
+    "pyproject.toml",
+    "docs/documento_tecnico_base.md",
+    "docs/arquitectura_agentes.md",
+    "docs/auditoria_precommit.md",
+    "src/quantum_core/ansatz_hamiltonian.py",
+    "src/quantum_core/variational_zne_simulator.py",
+    "src/chem_bio_meta/coupled_models.py",
+    "src/algorithms/hybrid_optimizer.py",
+    "src/bots/repo_auditor.py",
+    "src/bots/open_science_fetcher.py",
+    "data/parametros_simbolicos.csv",
+    "tests/test_dimensional_and_io.py",
+    "tests/test_open_science_fetcher.py",
+    "tests/test_repo_audit.py",
+    "tests/test_coupled_variational_zne.py",
+    ".github/workflows/ci.yml"
+  ],
+  "exigir_etiquetas_docs": true,
+  "modo_duplicados": "bloquear"
+}

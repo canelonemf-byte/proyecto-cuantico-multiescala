@@ -7,6 +7,7 @@ type: software
 authors:
   - family-names: "López Paz"
     given-names: "Lázaro"
+    orcid: "https://orcid.org/0000-0001-8601-1963"
   - alias: "Consorcio Científico Cuántico-Multiescala"
 license: "CC-BY-4.0"
 keywords:
