@@ -7,7 +7,7 @@ name = "proyecto-cuantico-multiescala"
 version = "0.9.1"
 description = "Arquitectura híbrida de simulación multiescala para metamateriales de Bi:YIG, métrica de Gordon, acoplamientos químico-biológicos, circuitos variacionales con ZNE/IC-ZNE y trazabilidad de ciencia abierta."
 readme = "README.md"
-license = { text = "CC-BY-4.0" }
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",

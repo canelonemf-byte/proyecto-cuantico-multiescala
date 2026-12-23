@@ -63,4 +63,11 @@ PYTHONPATH=. pytest -q
 
 ## Licencia y Citación
 
-Consulta `LICENSE` (`CC-BY-4.0`) para los términos de uso abierto y `CITATION.cff` para los metadatos de citación del proyecto.
+Este repositorio usa una **licencia dual**, detallada en `LICENSE`:
+
+* **Código** (`src/`, `tests/`, scripts y herramientas CLI, `web/visor_3d.html`, `pyproject.toml`): licencia **MIT**.
+* **Documentación y datos** (`docs/`, `data/`, `README.md`): licencia **CC BY 4.0**.
+
+Los metadatos de citación están en `CITATION.cff`.
+
+**Autoría:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963).
