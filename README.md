@@ -63,10 +63,10 @@ PYTHONPATH=. pytest -q
 
 ## Licencia y Citación
 
-Este repositorio usa una **licencia dual**, detallada en `LICENSE`:
+Este repositorio usa una **licencia dual**, detallada en [`LICENSE-DOCS.md`](LICENSE-DOCS.md):
 
-* **Código** (`src/`, `tests/`, scripts y herramientas CLI, `web/visor_3d.html`, `pyproject.toml`): licencia **MIT**.
-* **Documentación y datos** (`docs/`, `data/`, `README.md`): licencia **CC BY 4.0**.
+* **Código** (`src/`, `tests/`, scripts y herramientas CLI, `web/visor_3d.html`, `pyproject.toml`): licencia **MIT** (texto canónico en [`LICENSE`](LICENSE), `Copyright (c) 2026 Lázaro López Paz`).
+* **Documentación y datos** (`docs/`, `data/`, `README.md`): licencia **CC BY 4.0** (ver [`LICENSE-DOCS.md`](LICENSE-DOCS.md), que conserva íntegro el texto anterior de la licencia dual).
 
 Los metadatos de citación están en `CITATION.cff`.
 
