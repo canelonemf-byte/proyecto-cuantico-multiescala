@@ -24,6 +24,7 @@ Todo el contenido técnico, ecuaciones y parámetros de este repositorio se clas
 
 ## Estructura del Repositorio
 
+* `docs/prompts_maestros.md`: biblioteca canónica de prompts redactados por Lázaro López Paz (CC BY 4.0).
 * `docs/`: memoria técnica, arquitectura de agentes, auditoría pre-commit, [guía de especificaciones para compra (Proyecto 2)](docs/especificaciones_compra_proyecto2.md) y gráficas comparativas:
   * `docs/zne_shots_and_mount_margin_comparison.png`: impacto del presupuesto de disparos en ZNE y margen térmico de monturas.
   * `docs/v14_biyig_tradeoff_and_icznee_comparison.png`: compromiso espesor–finura–fase en **Bi:YIG** ($532\text{ nm}$) y comparativa `Raw` vs. `sZNE` vs. `IC-ZNE`.

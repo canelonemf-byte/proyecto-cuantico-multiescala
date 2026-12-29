@@ -7,6 +7,7 @@
     "README.md",
     "pyproject.toml",
     "docs/documento_tecnico_base.md",
+    "docs/prompts_maestros.md",
     "docs/arquitectura_agentes.md",
     "docs/auditoria_precommit.md",
     "src/quantum_core/ansatz_hamiltonian.py",

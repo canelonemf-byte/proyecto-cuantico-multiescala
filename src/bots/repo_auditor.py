@@ -262,6 +262,66 @@ def check_markdown_tags(md_files: list[Path], base: Path = ROOT) -> list[str]:
     return issues
 
 
+
+PROMPTS_REQUIRED = (
+    "prompts redactados por Lázaro López Paz",
+    "CC BY 4.0",
+    "## 1. Núcleo común de reglas",
+    "PDF_MASTER",
+    "SIM_EQ",
+    "AUDIT",
+    "PRECOMMIT",
+    "Maestro_Multiescala",
+    "[HECHO]",
+    "[MODELO]",
+    "[HIPÓTESIS]",
+    "[NO_CONFIRMADO",
+)
+DOC_REQUIRED = (
+    "# 1. Portada y resumen ejecutivo",
+    "# 2. Arquitectura conceptual e integración multiescala",
+    "# 3. Catálogo de propuestas",
+    "# 4. Formulación matemática y algorítmica consolidada",
+    "# 5. Hoja de ruta, riesgos técnicos y validación",
+    "## Bloque A",
+    "## Bloque B",
+    "## Bloque C",
+    "## Bloque D",
+    "Bi:YIG",
+    "Floquet",
+    "**Objetivo y mecanismo.**",
+    "**Rol nano/metamaterial.**",
+    "**Modelo.**",
+    "**Algoritmo.**",
+    "**Aplicaciones y métricas.**",
+    "[HECHO]",
+    "[MODELO]",
+    "[HIPÓTESIS]",
+    "[NO_CONFIRMADO",
+)
+
+
+def check_canonical_documents(base: Path = ROOT) -> list[str]:
+    """Comprueba secciones y etiquetas de la biblioteca de prompts y del documento técnico."""
+    issues: list[str] = []
+    checks = (
+        ("docs/prompts_maestros.md", PROMPTS_REQUIRED),
+        ("docs/documento_tecnico_base.md", DOC_REQUIRED),
+    )
+    for rel, required in checks:
+        path = base / rel
+        if not path.exists():
+            issues.append(f"[LIMPIEZA_REPO] Falta documento canónico: {rel}")
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for item in required:
+            if item not in text:
+                issues.append(f"[EVIDENCIA] Falta '{item}' en {rel}")
+        if "built with Grok" in text:
+            issues.append(f"[EVIDENCIA] Atribución no permitida en {rel}")
+    return issues
+
+
 def run_audit_detallado(base_dir: str | Path = ROOT) -> dict:
     base = Path(base_dir).resolve()
     cfg = load_config(base)
@@ -283,6 +343,7 @@ def run_audit_detallado(base_dir: str | Path = ROOT) -> dict:
     issues.extend(check_open_science_csv(base / cfg.get("csv_fuentes_abiertas", DEFAULT_CONFIG["csv_fuentes_abiertas"])))
     if cfg.get("exigir_etiquetas_docs"):
         issues.extend(check_markdown_tags([f for f in files if f.suffix.lower() == ".md"], base))
+    issues.extend(check_canonical_documents(base))
     verdict = "PASS" if not issues else "BLOCK"
     return {"verdict": verdict, "issues": issues, "avisos": avisos,
             "archivos_auditados": len(files), "version_auditor": AUDITOR_VERSION}

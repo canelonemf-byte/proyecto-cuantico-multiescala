@@ -36,3 +36,18 @@ numero_cubits,n_q,1,[NO_CONFIRMADO: n_q],simbolico,Numero de cubits utiles (modo
 profundidad_circuito,d_c,1,[NO_CONFIRMADO: d_c],simbolico,Profundidad de capas del ansatz HEA
 disparos_cuanticos,N_{\text{shots}},1,[NO_CONFIRMADO: N_{\text{shots}}],simbolico,Numero de disparos por circuito
 backend_cuantico,backend_{\text{QPU}},1,[NO_CONFIRMADO: backend_cuantico_objetivo],SIMULACION_HIBRIDA,Hardware real no confirmado
+constante_cinetica_modificada,k_{\text{mod}},s^-1,[NO_CONFIRMADO: k_mod],simbolico,Constante de velocidad bajo perturbacion; forma logaritmica de Eyring
+constante_cinetica_basal,k_0,s^-1,[NO_CONFIRMADO: k_0],simbolico,Constante basal de la cinetica logaritmica
+barrera_magnetica,\Delta G_{\text{mag}},J*mol^-1,[NO_CONFIRMADO: \Delta G_mag],simbolico,Variacion de barrera asociada a la perturbacion
+temperatura_cinetica,T,K,[NO_CONFIRMADO: T],simbolico,Temperatura de la forma logaritmica de Eyring
+densidad_condensado_referencia,\rho_0,m^-3,[NO_CONFIRMADO: \rho_0],simbolico,Densidad de referencia del condensado de magnones
+velocidad_maxima_catalisis,v_{\max},mol*m^-3*s^-1,[NO_CONFIRMADO: v_max],simbolico,Velocidad maxima de Michaelis-Menten en volumen
+constante_michaelis,K_M,mol*m^-3,[NO_CONFIRMADO: K_M],simbolico,Constante de Michaelis de la nanoplataforma catalitica
+constante_liberacion,k_{\text{lib}},s^-1,[NO_CONFIRMADO: k_lib],simbolico,Constante de liberacion de primer orden
+coeficiente_hill,n_H,1,[MODELO],simbolico,Coeficiente de Hill de la curva de union
+constante_disociacion,K_d,mol*m^-3,[NO_CONFIRMADO: K_d],simbolico,Constante de disociacion de la curva de Hill
+tolerancia_parametros,\mathrm{tol}_x,1,[MODELO],simbolico,Tolerancia de convergencia de theta en el algoritmo maestro
+tolerancia_funcional,\mathrm{tol}_J,1,[MODELO],simbolico,Tolerancia de convergencia del funcional J
+frecuencia_bio,f_{\text{bio}},Hz,[NO_CONFIRMADO: f_bio < 1e5 Hz],simbolico,Limite de frecuencia de interfaz biologica; cota no confirmada
+funcional_objetivo,J(\boldsymbol{\theta}),1,[MODELO],simbolico,Funcional adimensional de diseno inverso y control
+horizonte_control,T_f,s,[MODELO],simbolico,Horizonte temporal del funcional de control
