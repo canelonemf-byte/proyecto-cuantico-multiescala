@@ -72,3 +72,7 @@ Este repositorio usa una **licencia dual**, detallada en [`LICENSE-DOCS.md`](LIC
 Los metadatos de citación están en `CITATION.cff`.
 
 **Autoría:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963).
+
+## Atribución de ideas de terceros
+
+Las referencias conceptuales a propuestas del **Dr. Jack Sarfatti** presentes en `src/chem_bio_meta/ecsu_ks_fourier_probe.py` se acreditan explícitamente a su autor (nivel de evidencia `[HIPÓTESIS]` / `E0`). Ver [NOTICE.md](NOTICE.md).
